@@ -30,14 +30,14 @@
 
   /* ===================== DECK ===================== */
   .deck{
-    height:100dvh; height:100vh; width:100vw;
+    height:100vh; height:100dvh; width:100vw;
     display:flex; overflow-x:auto; overflow-y:hidden;
     scroll-snap-type:x mandatory; scroll-behavior:smooth;
     scrollbar-width:none;
   }
   .deck::-webkit-scrollbar{display:none;}
   .slide{
-    flex:0 0 100vw; width:100vw; height:100dvh; height:100vh;
+    flex:0 0 100vw; width:100vw; height:100vh; height:100dvh;
     scroll-snap-align:start; scroll-snap-stop:always;
     position:relative; overflow:hidden;
     background:var(--paper); color:var(--ink);
@@ -247,8 +247,11 @@
   }
   /* stack split on small screens */
   @media(max-width:760px){
-    .split,.split.flip{grid-template-columns:minmax(0,1fr); grid-template-rows:28vh 1fr;}
-    .media{grid-row:1;} .panel{grid-row:2; padding-top:22px; padding-left:22px; padding-right:22px;}
+    .split,.split.flip{grid-template-columns:minmax(0,1fr); grid-template-rows:26vh 1fr;}
+    .media{grid-row:1;}
+    /* mobile: o conteudo comeca no topo e rola ate o fim, com folga para a barra de nav fixa nao tapar o texto */
+    .panel{grid-row:2; justify-content:flex-start; padding:22px 22px 92px;}
+    .pad{justify-content:flex-start; padding-bottom:92px;}
   }
 </style>
 </head>
@@ -575,7 +578,7 @@
           </div>
           <div>
             <h5>Equipe</h5>
-            <p>Gabriel Gomes do Nascimento<br>Kleydesson José Guinsberg de Meira<br>Rafael Póvoa</p>
+            <p>Gabriel Gomes do Nascimento<br>Kleydesson José Guinsberg de Meira<br>Rafael Póvoa<br>Rian Boroto Alves Costa</p>
             <p style="color:var(--ink-faint)">Faculdade Multivix · Análise e Desenvolvimento de Sistemas</p>
           </div>
           <div>
@@ -631,7 +634,7 @@
   function update(){
     var idx = Math.round(deck.scrollLeft / w());
     idx = Math.max(0, Math.min(total-1, idx));
-    if(idx !== cur){ cur = idx; }
+    if(idx !== cur){ cur = idx; var sc = slides[cur].querySelector('.panel, .pad'); if(sc){ sc.scrollTop = 0; } }
     prog.style.width = ((cur+1)/total*100) + '%';
     fnum.textContent = pad(cur+1);
     prevB.disabled = cur===0;
